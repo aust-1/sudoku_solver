@@ -7,9 +7,12 @@ name: Add to project
 on:
   issues:
     types: [opened, reopened, transferred]
-  # pull_request_target pour avoir le secret aussi sur les PR venant d'un fork :
-  # aucun code de la PR n'est récupéré ni exécuté.
-  pull_request_target:
+  # pull_request et non pull_request_target : GitHub bloque ce dernier par défaut
+  # sur les dépôts publics, et ce workflow ne récupère aucun code de la PR.
+  # Les PR de Dependabot ne reçoivent que les secrets Dependabot : ADD_TO_PROJECT_PAT
+  # doit aussi y être déclaré. Les PR venant d'un fork n'ont aucun secret :
+  # elles s'ajoutent au projet à la main.
+  pull_request:
     types: [opened, reopened]
 
 permissions: {}
