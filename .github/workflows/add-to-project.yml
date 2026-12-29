@@ -7,9 +7,7 @@ name: Add to project
 on:
   issues:
     types: [opened, reopened, transferred]
-  # pull_request_target pour avoir le secret aussi sur les PR venant d'un fork :
-  # aucun code de la PR n'est récupéré ni exécuté.
-  pull_request_target:
+  pull_request:
     types: [opened, reopened]
 
 permissions: {}
